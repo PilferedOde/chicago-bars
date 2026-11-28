@@ -72,7 +72,7 @@
           <div class="color-pick-wrap">
             <select id="sel-color">
               <option value="#00f0ff" selected>Tron Blue</option>
-              <option value="#16a34a">Street Green</option>
+              <option value="#0000ff">Street Blue</option>
               <option value="#ff6b00">Neon Orange</option>
               <option value="#f43f5e">Hot Rose</option>
               <option value="#a855f7">Electric Violet</option>
@@ -108,10 +108,9 @@ let activePillMode = "all";
 esriGrayTiles.addTo(map);
 function getUniformDotStyle() { return { radius: dotSize, color: isDarkMode ? "#0b0e14" : "#ffffff", weight: 1.2, fillColor: dotColor, fillOpacity: 0.68 }; }
 function buildPopupHtml(b, customBadge) {
-  const place = b[2]; const nbh = b[3]; const dt = b[4]; const addr = b[5]; const num = b[6]; const approx = b[7];
+  const place = b[2]; const dt = b[4]; const addr = b[5]; const num = b[6]; const approx = b[7];
   let badges = "";
   if (customBadge) { badges += "<span class=\"pop-badge\">" + customBadge + "</span>"; } else if (num) { badges += "<span class=\"pop-badge\">#" + num + "</span>"; }
-  badges += "<span class=\"pop-badge\">" + nbh + "</span>";
   let htmlStr = "<div class=\"pop-title\">" + place + "</div><div>" + badges + "</div>";
   if (dt) { htmlStr += "<div class=\"pop-row\"><strong>Visited:</strong> " + dt + "</div>"; }
   if (addr) { htmlStr += "<div class=\"pop-row\">" + addr + "</div>"; }
